@@ -22,4 +22,11 @@
 /** The word for my Wi-Fi, one word (8 characters). */
 const line: string = "PartTime";
 
+// Round-2 revision (27 Nov 2026): the brief demands exactly one word,
+// so check that before printing instead of trusting the literal — a
+// guard the first version lacked.
+if (!/^\S+$/.test(line)) {
+  throw new Error("the entry must be exactly one word");
+}
+
 console.log(line);
